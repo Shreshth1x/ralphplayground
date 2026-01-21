@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+
+const args = process.argv.slice(2);
+const command = args[0];
+
+switch (command) {
+  case 'add':
+    console.log('add command - not yet implemented');
+    break;
+  case 'list':
+    console.log('list command - not yet implemented');
+    break;
+  case 'done':
+    console.log('done command - not yet implemented');
+    break;
+  default:
+    console.log('Usage: todo <command>');
+    console.log('Commands:');
+    console.log('  add "text"  - Add a new todo');
+    console.log('  list        - List all todos');
+    console.log('  done <n>    - Mark todo #n as done');
+    break;
+}
