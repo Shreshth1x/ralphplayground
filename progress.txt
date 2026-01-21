@@ -1,0 +1,13 @@
+## Codebase Patterns
+- Use npm init -y for quick project initialization, then modify package.json as needed
+- Package.json name should be 'todo-cli', entry point 'index.js'
+
+---
+
+## 2026-01-21 - Task 1
+- What was implemented: Initialized Node project with npm init, configured package.json with name 'todo-cli' and entry point 'index.js'
+- Files changed: package.json (created)
+- **Learnings for future iterations:**
+  - npm init -y creates package.json with defaults from the directory name
+  - Need to manually update name and description after init to match project requirements
+---
