@@ -1,6 +1,10 @@
 ## Codebase Patterns
 - Use npm init -y for quick project initialization, then modify package.json as needed
 - Package.json name should be 'todo-cli', entry point 'index.js'
+- CLI uses `process.argv.slice(2)` for argument parsing with switch-based command routing
+- Bin field maps 'todo' to './index.js' for global CLI invocation
+- Use TODOS_FILE constant for the todos.json path (resolved via path.join(process.cwd(), 'todos.json'))
+- readTodos() returns [] if file doesn't exist, throws on other errors
 
 ---
 
@@ -10,4 +14,33 @@
 - **Learnings for future iterations:**
   - npm init -y creates package.json with defaults from the directory name
   - Need to manually update name and description after init to match project requirements
+---
+
+## 2026-01-21 - Task 2
+- What was implemented: Created CLI entrypoint with shebang and basic argument parsing using process.argv
+- Files changed: index.js (created)
+- **Learnings for future iterations:**
+  - Use `process.argv.slice(2)` to get CLI arguments (first two are node path and script path)
+  - Switch statement works well for simple command routing
+  - Remember to `chmod +x` the file to make it executable
+  - Provide helpful usage output for unknown commands
+---
+
+## 2026-01-22 - Task 3
+- What was implemented: Added bin field to package.json mapping 'todo' to './index.js' so CLI can be invoked globally
+- Files changed: package.json (modified)
+- **Learnings for future iterations:**
+  - The bin field in package.json should be an object mapping command name to script path
+  - Use "./index.js" format (with ./) for the script path
+  - After npm link or global install, the CLI can be invoked directly as 'todo'
+---
+
+## 2026-01-22 - Task 4
+- What was implemented: Created readTodos() helper function that reads todos from todos.json, returning empty array if file doesn't exist
+- Files changed: index.js (modified)
+- **Learnings for future iterations:**
+  - Use fs.readFileSync with try/catch to handle missing files gracefully
+  - Check err.code === 'ENOENT' to detect file-not-found specifically
+  - Use path.join(process.cwd(), 'todos.json') to resolve file path relative to current working directory
+  - Re-throw errors other than ENOENT to surface unexpected issues
 ---

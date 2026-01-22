@@ -13,21 +13,21 @@
       "id": "2",
       "title": "Create CLI entrypoint",
       "description": "Create index.js with a shebang (#!/usr/bin/env node) and basic argument parsing using process.argv",
-      "status": "pending",
+      "status": "complete",
       "dependencies": ["1"]
     },
     {
       "id": "3",
       "title": "Add bin field to package.json",
       "description": "Add bin field mapping 'todo' to './index.js' so the CLI can be invoked as 'todo'",
-      "status": "pending",
+      "status": "complete",
       "dependencies": ["2"]
     },
     {
       "id": "4",
       "title": "Create helper for reading todos.json",
       "description": "Add a function to read todos from todos.json, returning empty array if file doesn't exist",
-      "status": "pending",
+      "status": "complete",
       "dependencies": ["2"]
     },
     {

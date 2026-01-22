@@ -1,5 +1,25 @@
 #!/usr/bin/env node
 
+const fs = require('fs');
+const path = require('path');
+
+const TODOS_FILE = path.join(process.cwd(), 'todos.json');
+
+/**
+ * Read todos from todos.json, returning empty array if file doesn't exist
+ */
+function readTodos() {
+  try {
+    const data = fs.readFileSync(TODOS_FILE, 'utf8');
+    return JSON.parse(data);
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      return [];
+    }
+    throw err;
+  }
+}
+
 const args = process.argv.slice(2);
 const command = args[0];
 
