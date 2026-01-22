@@ -43,9 +43,18 @@ switch (command) {
     console.log(`Added: "${text}"`);
     break;
   }
-  case 'list':
-    console.log('list command - not yet implemented');
+  case 'list': {
+    const todos = readTodos();
+    if (todos.length === 0) {
+      console.log('No todos yet. Add one with: todo add "text"');
+    } else {
+      todos.forEach((todo, index) => {
+        const status = todo.completed ? '[x]' : '[ ]';
+        console.log(`${index + 1}. ${status} ${todo.text}`);
+      });
+    }
     break;
+  }
   case 'done':
     console.log('done command - not yet implemented');
     break;
