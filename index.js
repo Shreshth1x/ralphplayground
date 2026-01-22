@@ -20,6 +20,13 @@ function readTodos() {
   }
 }
 
+/**
+ * Write todos array to todos.json with pretty formatting
+ */
+function writeTodos(todos) {
+  fs.writeFileSync(TODOS_FILE, JSON.stringify(todos, null, 2) + '\n');
+}
+
 const args = process.argv.slice(2);
 const command = args[0];
 
