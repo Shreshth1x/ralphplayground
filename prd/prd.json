@@ -1,0 +1,76 @@
+{
+  "project": "Ralph Playground CLI",
+  "description": "A tiny Node CLI that manages a todo list stored in a local JSON file",
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Initialize Node project",
+      "description": "Run npm init to create package.json with name 'todo-cli' and entry point 'index.js'",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "2",
+      "title": "Create CLI entrypoint",
+      "description": "Create index.js with a shebang (#!/usr/bin/env node) and basic argument parsing using process.argv",
+      "status": "pending",
+      "dependencies": ["1"]
+    },
+    {
+      "id": "3",
+      "title": "Add bin field to package.json",
+      "description": "Add bin field mapping 'todo' to './index.js' so the CLI can be invoked as 'todo'",
+      "status": "pending",
+      "dependencies": ["2"]
+    },
+    {
+      "id": "4",
+      "title": "Create helper for reading todos.json",
+      "description": "Add a function to read todos from todos.json, returning empty array if file doesn't exist",
+      "status": "pending",
+      "dependencies": ["2"]
+    },
+    {
+      "id": "5",
+      "title": "Create helper for writing todos.json",
+      "description": "Add a function to write the todos array to todos.json with pretty formatting",
+      "status": "pending",
+      "dependencies": ["4"]
+    },
+    {
+      "id": "6",
+      "title": "Implement add command",
+      "description": "Implement 'todo add \"text\"' command that appends a new todo object with text and completed:false to todos.json",
+      "status": "pending",
+      "dependencies": ["5"]
+    },
+    {
+      "id": "7",
+      "title": "Implement list command",
+      "description": "Implement 'todo list' command that prints all todos with their index and completion status",
+      "status": "pending",
+      "dependencies": ["4"]
+    },
+    {
+      "id": "8",
+      "title": "Implement done command",
+      "description": "Implement 'todo done <index>' command that marks the todo at given index as completed:true",
+      "status": "pending",
+      "dependencies": ["5"]
+    },
+    {
+      "id": "9",
+      "title": "Add smoke test script",
+      "description": "Add a test script in package.json that runs basic CLI commands (add, list, done) and verifies output",
+      "status": "pending",
+      "dependencies": ["6", "7", "8"]
+    },
+    {
+      "id": "10",
+      "title": "Create README with usage examples",
+      "description": "Add README.md with installation instructions and usage examples for add, list, and done commands",
+      "status": "pending",
+      "dependencies": ["9"]
+    }
+  ]
+}
