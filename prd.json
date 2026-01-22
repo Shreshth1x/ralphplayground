@@ -62,14 +62,14 @@
       "id": "9",
       "title": "Add smoke test script",
       "description": "Add a test script in package.json that runs basic CLI commands (add, list, done) and verifies output",
-      "status": "pending",
+      "status": "complete",
       "dependencies": ["6", "7", "8"]
     },
     {
       "id": "10",
       "title": "Create README with usage examples",
       "description": "Add README.md with installation instructions and usage examples for add, list, and done commands",
-      "status": "pending",
+      "status": "complete",
       "dependencies": ["9"]
     }
   ]
