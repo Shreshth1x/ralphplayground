@@ -48,14 +48,14 @@
       "id": "7",
       "title": "Implement list command",
       "description": "Implement 'todo list' command that prints all todos with their index and completion status",
-      "status": "pending",
+      "status": "complete",
       "dependencies": ["4"]
     },
     {
       "id": "8",
       "title": "Implement done command",
       "description": "Implement 'todo done <index>' command that marks the todo at given index as completed:true",
-      "status": "pending",
+      "status": "complete",
       "dependencies": ["5"]
     },
     {

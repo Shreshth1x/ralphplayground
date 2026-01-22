@@ -66,3 +66,24 @@
   - args[1] contains the text argument for 'todo add "text"'
   - Exit with process.exit(1) for usage errors to indicate failure
 ---
+
+## 2026-01-22 - Task 7
+- What was implemented: Implemented 'todo list' command that prints all todos with 1-based index and completion status
+- Files changed: index.js (modified)
+- **Learnings for future iterations:**
+  - Use forEach with index to iterate todos and display 1-based indices (index + 1)
+  - Display completion status with [x] for completed and [ ] for incomplete
+  - Handle empty list case with helpful message suggesting how to add todos
+  - Use block scope (curly braces) for switch cases to declare variables safely
+---
+
+## 2026-01-22 - Task 8
+- What was implemented: Implemented 'todo done <index>' command that marks the todo at the given 1-based index as completed:true
+- Files changed: index.js (modified)
+- **Learnings for future iterations:**
+  - User provides 1-based index, convert to 0-based with `index - 1` when accessing array
+  - Use parseInt(arg, 10) to parse numeric arguments
+  - Validate: missing arg, non-numeric arg (isNaN), and out-of-range (index > todos.length)
+  - Exit with process.exit(1) on validation errors
+  - Use block scope (curly braces) for switch cases when declaring variables
+---

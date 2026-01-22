@@ -55,9 +55,28 @@ switch (command) {
     }
     break;
   }
-  case 'done':
-    console.log('done command - not yet implemented');
+  case 'done': {
+    const indexArg = args[1];
+    if (!indexArg) {
+      console.log('Usage: todo done <index>');
+      process.exit(1);
+    }
+    const index = parseInt(indexArg, 10);
+    if (isNaN(index) || index < 1) {
+      console.log('Error: index must be a positive number');
+      process.exit(1);
+    }
+    const todos = readTodos();
+    if (index > todos.length) {
+      console.log(`Error: no todo at index ${index}`);
+      process.exit(1);
+    }
+    const todo = todos[index - 1];
+    todo.completed = true;
+    writeTodos(todos);
+    console.log(`Completed: "${todo.text}"`);
     break;
+  }
   default:
     console.log('Usage: todo <command>');
     console.log('Commands:');
