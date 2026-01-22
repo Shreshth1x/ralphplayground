@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "A tiny Node CLI that manages a todo list stored in a local JSON file",
   "main": "index.js",
+  "bin": {
+    "todo": "./index.js"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
