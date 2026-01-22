@@ -31,9 +31,18 @@ const args = process.argv.slice(2);
 const command = args[0];
 
 switch (command) {
-  case 'add':
-    console.log('add command - not yet implemented');
+  case 'add': {
+    const text = args[1];
+    if (!text) {
+      console.log('Usage: todo add "text"');
+      process.exit(1);
+    }
+    const todos = readTodos();
+    todos.push({ text, completed: false });
+    writeTodos(todos);
+    console.log(`Added: "${text}"`);
     break;
+  }
   case 'list':
     console.log('list command - not yet implemented');
     break;

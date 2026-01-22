@@ -34,14 +34,14 @@
       "id": "5",
       "title": "Create helper for writing todos.json",
       "description": "Add a function to write the todos array to todos.json with pretty formatting",
-      "status": "pending",
+      "status": "complete",
       "dependencies": ["4"]
     },
     {
       "id": "6",
       "title": "Implement add command",
       "description": "Implement 'todo add \"text\"' command that appends a new todo object with text and completed:false to todos.json",
-      "status": "pending",
+      "status": "complete",
       "dependencies": ["5"]
     },
     {

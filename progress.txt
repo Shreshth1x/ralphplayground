@@ -5,6 +5,8 @@
 - Bin field maps 'todo' to './index.js' for global CLI invocation
 - Use TODOS_FILE constant for the todos.json path (resolved via path.join(process.cwd(), 'todos.json'))
 - readTodos() returns [] if file doesn't exist, throws on other errors
+- writeTodos(todos) writes array to TODOS_FILE with JSON.stringify(todos, null, 2) + '\n' for pretty formatting
+- Todo object structure: { text: string, completed: boolean }
 
 ---
 
@@ -43,4 +45,24 @@
   - Check err.code === 'ENOENT' to detect file-not-found specifically
   - Use path.join(process.cwd(), 'todos.json') to resolve file path relative to current working directory
   - Re-throw errors other than ENOENT to surface unexpected issues
+---
+
+## 2026-01-22 - Task 5
+- What was implemented: Created writeTodos() helper function that writes todos array to todos.json with pretty formatting
+- Files changed: index.js (modified)
+- **Learnings for future iterations:**
+  - Use JSON.stringify(todos, null, 2) for pretty-printed JSON with 2-space indentation
+  - Add trailing newline (+ '\n') for cleaner file formatting
+  - Use fs.writeFileSync for simple synchronous file writing
+  - writeTodos() pairs with readTodos() - both use the same TODOS_FILE constant
+---
+
+## 2026-01-22 - Task 6
+- What was implemented: Implemented 'todo add "text"' command that appends a new todo object with text and completed:false to todos.json
+- Files changed: index.js (modified)
+- **Learnings for future iterations:**
+  - Use block scope (curly braces) for switch cases when declaring variables to avoid scope issues
+  - Todo objects have structure: { text: string, completed: boolean }
+  - args[1] contains the text argument for 'todo add "text"'
+  - Exit with process.exit(1) for usage errors to indicate failure
 ---
